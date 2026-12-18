@@ -1,0 +1,23 @@
+# The teacher's library.
+# It contains copyrighted materials, downloaded files and possibly student data.
+# Only the explanatory README is versioned.
+Materiale/*
+!Materiale/README.md
+
+# Local teacher/school settings (name, school, town).
+config.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS noise
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Temporary files
+*.tmp
+*.log
