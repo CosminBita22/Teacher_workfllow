@@ -26,9 +26,9 @@ Exemple: „cls 3” → `III`; „clasa a II-a” → `II`; „pregătitoare”
 | educație civică, civică | `Educatie_civica` | |
 | dezvoltare personală, dp | `Dezvoltare_personala` | |
 | religie | `Religie` | |
-| muzică | `Muzica` | |
-| arte, arte vizuale, desen | `Arte_vizuale` | |
-| educație fizică, sport, mișcare | `Educatie_fizica` | |
+| muzică, muzică și mișcare | `Muzica` | |
+| arte, arte vizuale, arte vizuale și abilități practice, desen | `Arte_vizuale` | |
+| educație fizică, educație fizică și sport, sport, mișcare | `Educatie_fizica` | |
 | altele, diverse | `Altele` | Doar după ce întreabă profesorul |
 
 Numele exact al disciplinei din programa școlară se păstrează în titlul documentului, nu în numele folderului.

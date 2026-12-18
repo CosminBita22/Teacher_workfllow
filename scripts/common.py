@@ -89,9 +89,12 @@ SUBJECT_ALIASES = {
     "dp": "Dezvoltare_personala",
     "religie": "Religie",
     "muzica": "Muzica",
+    "muzica si miscare": "Muzica",
     "arte": "Arte_vizuale",
     "arte vizuale": "Arte_vizuale",
+    "arte vizuale si abilitati practice": "Arte_vizuale",
     "educatie fizica": "Educatie_fizica",
+    "educatie fizica si sport": "Educatie_fizica",
     "sport": "Educatie_fizica",
     "altele": "Altele",
 }
