@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "profesor",
+  "permissions": [
+    { "action": "external_directory", "resource": "*", "effect": "deny" },
+    { "action": "external_directory", "resource": "~/Downloads/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "$HOME/Downloads/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/OneDrive/Downloads/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "$HOME/OneDrive/Downloads/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/OneDrive*/Downloads/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "$HOME/OneDrive*/Downloads/*", "effect": "allow" }
+  ]
+}
