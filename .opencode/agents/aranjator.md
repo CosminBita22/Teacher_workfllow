@@ -58,7 +58,7 @@ For each file:
 Canonical values:
 
 - classes: `Pregatitoare`, `I`, `II`, `III`, `IV`;
-- subjects: `Romana`, `Matematica`, `Stiinte`, `Istorie`, `Geografie`, `Educatie_civica`, `Religie`, `Muzica`, `Arte_vizuale`, `Educatie_fizica`, `Altele`;
+- subjects: `Romana`, `Matematica`, `Stiinte`, `Istorie`, `Geografie`, `Educatie_civica`, `Dezvoltare_personala`, `Religie`, `Muzica`, `Arte_vizuale`, `Educatie_fizica`, `Altele`;
 - types: `planificare`, `test_initial`, `test_final`, `test`, `evaluare`, `fisa`, `proiect`, `lectie`, `barem`.
 
 Report a short JSON summary: moved files, final paths, files left in `De_Aranjat`.

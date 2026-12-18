@@ -24,6 +24,7 @@ Exemple: „cls 3” → `III`; „clasa a II-a” → `II`; „pregătitoare”
 | istorie | `Istorie` | |
 | geografie, geo | `Geografie` | |
 | educație civică, civică | `Educatie_civica` | |
+| dezvoltare personală, dp | `Dezvoltare_personala` | |
 | religie | `Religie` | |
 | muzică | `Muzica` | |
 | arte, arte vizuale, desen | `Arte_vizuale` | |

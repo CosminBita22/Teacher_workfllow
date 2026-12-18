@@ -26,7 +26,7 @@ Gasite/
 
 Clasele sunt: `Clasa_Pregatitoare`, `Clasa_I`, `Clasa_II`, `Clasa_III`, `Clasa_IV`.
 
-Materiile sunt: `Romana`, `Matematica`, `Stiinte`, `Istorie`, `Geografie`, `Educatie_civica`, `Religie`, `Muzica`, `Arte_vizuale`, `Educatie_fizica`, `Altele`.
+Materiile sunt: `Romana`, `Matematica`, `Stiinte`, `Istorie`, `Geografie`, `Educatie_civica`, `Dezvoltare_personala`, `Religie`, `Muzica`, `Arte_vizuale`, `Educatie_fizica`, `Altele`.
 
 Tipurile sunt: `Planificari`, `Teste`, `Fise`, `Proiecte`, `Lectii`, `Bareme`.
 

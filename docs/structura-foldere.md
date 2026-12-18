@@ -88,7 +88,7 @@ Materiale/
 
 ### Subjects
 
-`Romana`, `Matematica`, `Stiinte`, `Istorie`, `Geografie`, `Educatie_civica`, `Religie`, `Muzica`, `Arte_vizuale`, `Educatie_fizica`, `Altele`.
+`Romana`, `Matematica`, `Stiinte`, `Istorie`, `Geografie`, `Educatie_civica`, `Dezvoltare_personala`, `Religie`, `Muzica`, `Arte_vizuale`, `Educatie_fizica`, `Altele`.
 
 For grades Pregatitoare–II, `Matematica` also covers „Matematică și explorarea mediului”, and `Romana` covers „Comunicare în limba română”. The exact official name goes in the metadata, not in the folder.
 

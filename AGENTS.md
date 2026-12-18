@@ -54,7 +54,7 @@ Inside `Gasite/` and `Generare/`:
 Clasa_{Pregatitoare|I|II|III|IV}/{Materie}/{Tip}/
 ```
 
-`Materie`: `Romana`, `Matematica`, `Stiinte`, `Istorie`, `Geografie`, `Educatie_civica`, `Religie`, `Muzica`, `Arte_vizuale`, `Educatie_fizica`, `Altele`.
+`Materie`: `Romana`, `Matematica`, `Stiinte`, `Istorie`, `Geografie`, `Educatie_civica`, `Dezvoltare_personala`, `Religie`, `Muzica`, `Arte_vizuale`, `Educatie_fizica`, `Altele`.
 
 `Tip`: `Planificari`, `Teste`, `Fise`, `Proiecte`, `Lectii`, `Bareme`.
 
