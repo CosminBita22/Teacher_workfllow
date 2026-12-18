@@ -328,11 +328,19 @@ def build_title(clasa: str, materie: str, tip: str, an: str) -> str:
 
 
 def next_version(directory: Path, base: str, extension: str) -> int:
+    """Return the first version not used by any file with this base name.
+
+    Checking every extension (not just the requested one) prevents a new
+    render from overwriting a leftover .md, .pdf or .meta.json from a failed
+    run.
+    """
+    del extension  # kept for signature compatibility
     version = 1
+    if not directory.exists():
+        return version
     while True:
-        file_candidate = directory / f"{base}_v{version}{extension}"
-        meta_candidate = directory / f"{base}_v{version}.meta.json"
-        if not file_candidate.exists() and not meta_candidate.exists():
+        prefix = f"{base}_v{version}."
+        if not any(item.name.startswith(prefix) for item in directory.iterdir()):
             return version
         version += 1
 
