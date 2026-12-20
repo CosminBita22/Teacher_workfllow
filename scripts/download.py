@@ -21,7 +21,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from common import ROOT, repo_relative
+from common import MATERIALE, ROOT, ensure_under, repo_relative
 
 ALLOWED_EXTENSIONS = {
     ".pdf",
@@ -134,6 +134,11 @@ def main() -> int:
     destination_dir = Path(args.dest)
     if not destination_dir.is_absolute():
         destination_dir = ROOT / destination_dir
+    try:
+        ensure_under(destination_dir, MATERIALE, "Dosarul de destinație")
+    except ValueError as exc:
+        print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False))
+        return 1
     destination_dir.mkdir(parents=True, exist_ok=True)
 
     request = urllib.request.Request(

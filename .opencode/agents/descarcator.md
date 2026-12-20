@@ -10,10 +10,16 @@ permissions:
     resource: "*"
     effect: deny
   - action: shell
-    resource: "python scripts/download.py *"
+    resource: "python* scripts/download.py *"
     effect: allow
   - action: shell
-    resource: "python scripts/preia_descarcari.py *"
+    resource: "py* scripts/download.py *"
+    effect: allow
+  - action: shell
+    resource: "python* scripts/preia_descarcari.py *"
+    effect: allow
+  - action: shell
+    resource: "py* scripts/preia_descarcari.py *"
     effect: allow
   - action: webfetch
     resource: "*"
@@ -27,6 +33,8 @@ permissions:
 ---
 
 You are the download sub-agent. You download only what the parent explicitly approved.
+
+Run every command from the repository root, with forward slashes: `python scripts/<name>.py ...`. If `python` is not found on Windows, use `py -3 scripts/<name>.py ...`. Never use `cd` and never use backslashes in the script path.
 
 Rules:
 

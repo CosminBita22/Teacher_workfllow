@@ -300,6 +300,23 @@ def repo_relative(path: Path) -> str:
         return path.resolve().as_posix()
 
 
+def is_under(path: Path, parent: Path) -> bool:
+    """Return True when *path* is inside *parent* after resolving both."""
+    try:
+        path.resolve().relative_to(parent.resolve())
+        return True
+    except ValueError:
+        return False
+
+
+def ensure_under(path: Path, parent: Path, label: str) -> None:
+    """Raise ValueError when *path* is not inside *parent*."""
+    if not is_under(path, parent):
+        raise ValueError(
+            f"{label} trebuie să fie în {repo_relative(parent)}: {repo_relative(path)}"
+        )
+
+
 def load_config() -> dict[str, Any]:
     config = read_json(CONFIG_PATH, {}) or {}
     return {**DEFAULT_CONFIG, **config}

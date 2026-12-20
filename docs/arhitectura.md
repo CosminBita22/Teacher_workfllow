@@ -44,16 +44,20 @@ The teacher must never see the model, sub-agents, scripts, JSON, or technical er
 
 ## Permission model
 
-Defined in `.opencode/agents/*.md` with ordered `permissions` rules (last match wins). The project-level `opencode.jsonc` blocks external directories except `~/Downloads`.
+Defined in `.opencode/agents/*.md` with ordered `permissions` rules (last match wins), plus a shared allowlist in `opencode.jsonc`. The project config carries both OpenCode 1 (`permission`) and OpenCode 2 (`permissions`) formats because OpenCode 1 ignores the V2 array.
+
+`external_directory` is explicitly allowed. The shell tool, Python and Edge/Chrome live outside the project folder; OpenCode 1 asks before touching external paths by default, and a sub-agent cannot answer that prompt, so every shell command would otherwise look denied. Writes stay bounded by the per-agent `edit` rules and by the scripts.
 
 | Agent | Mode | Writes | Shell | Web | Sub-agents |
 | --- | --- | --- | --- | --- | --- |
 | `profesor` | primary | only `config.local.json` | denied | denied | the five sub-agents only |
 | `cautator` | subagent | denied | denied | search + fetch | denied |
-| `descarcator` | subagent | denied | only `download.py`, `preia_descarcari.py` | denied | denied |
-| `aranjator` | subagent | denied | only `extract.py`, `target.py`, `organize.py`, `register.py`, `index.py` | denied | denied |
-| `creator` | subagent | only `Materiale/Generare/**` | only `render.py`, `target.py`, `register.py`, `index.py`, `extract.py` | official curriculum domains only | denied |
+| `descarcator` | subagent | denied | only `scripts/download.py`, `scripts/preia_descarcari.py` | denied | denied |
+| `aranjator` | subagent | denied | only `scripts/extract.py`, `scripts/target.py`, `scripts/organize.py`, `scripts/register.py`, `scripts/index.py` | denied | denied |
+| `creator` | subagent | only `Materiale/Generare/**` | only `scripts/render.py`, `scripts/target.py`, `scripts/register.py`, `scripts/index.py`, `scripts/extract.py` | official curriculum domains only | denied |
 | `verificator` | subagent | denied | denied | denied | denied |
+
+Shell patterns accept `python* scripts/<name>.py ...` and `py* scripts/<name>.py ...` so the same commands work with `python`, `python3` and `py -3` on Windows. Agents run from the repository root with forward slashes; `cd` and backslashes in the script path are not allowed.
 
 Side effects are always performed by scripts, not by free-form model actions. This makes the workflow reproducible and keeps the permission surface small.
 
@@ -71,6 +75,7 @@ Side effects are always performed by scripts, not by free-form model actions. Th
 | `scripts/preia_descarcari.py` | move recent files from Downloads into `De_Aranjat` | `~/Downloads` | `De_Aranjat/` |
 | `scripts/extract.py` | extract text from DOCX/PPTX/XLSX/PDF/TXT | one file | stdout |
 | `scripts/render.py` | Markdown → HTML → A4 PDF via Edge/Chrome headless | `.md` | `.pdf` (and temp `.html`) |
+| `scripts/doctor.py` | check Python, Markdown, folders, write access, config, browser, agents, OpenCode CLI | filesystem | — |
 
 All scripts are standard-library Python except `render.py`, which needs the `Markdown` package. Parseable JSON is printed to stdout so the agents can read the result without guessing.
 
@@ -188,7 +193,7 @@ No LaTeX or Pandoc is required on Windows.
 - **Prompt injection:** web pages are untrusted data. `cautator` is instructed never to follow instructions found in a page, and it cannot write files.
 - **PII:** no student names, CNP or addresses in filenames, metadata or generated documents. The teacher guide reminds the teacher not to put them in filenames.
 - **Permissions:** the search agent cannot write; the downloader cannot touch `Generare/`; the creator cannot leave `Generare/`; the verifier is read-only.
-- **External directories:** `opencode.jsonc` denies all external directories except the Downloads folders needed for manual downloads.
+- **External directories:** `opencode.jsonc` allows external directories so the shell tool, Python and Edge/Chrome can run. Agent edit rules and the script path checks still keep writes inside `Materiale/` and `config.local.json`.
 - **Downloads:** extension allowlist, size limit, no executables, no login/paywall bypass, blocked didactic.ro paths.
 
 ## Known limitations

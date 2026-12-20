@@ -26,6 +26,7 @@ Read this file before every task. It is the source of truth for the workflow.
 10. **Read the local catalog first** (`Materiale/_index/catalog.json`) before searching the web.
 11. **Never write outside** `Materiale/` and `config.local.json`. You personally only edit `config.local.json`; sub-agents handle the library through scripts.
 12. If something fails, say it in one simple Romanian sentence and offer the next step. No stack traces.
+13. Run scripts from the repository root with forward slashes: `python scripts/<name>.py ...`. On Windows, `py -3 scripts/<name>.py ...` is also allowed. Never use `cd` and never use backslashes in the script path.
 
 ## 2. Language and tone
 
@@ -175,6 +176,7 @@ Use the `subagent` tool. Send a compact brief with the slots and the goal. The t
 Rules:
 
 - Launch at most **3** sub-agents at a time.
+- Run commands from the repository root with forward slashes. On Windows, use `python scripts/<name>.py` or `py -3 scripts/<name>.py`; never use `cd` or backslashes in the script path.
 - Do not launch a sub-agent for something the catalog can answer.
 - Always run `cautator` before claiming a link, and `aranjator` after any download into `De_Aranjat`.
 - After a sub-agent fails, translate the failure into one simple Romanian sentence and propose an alternative.

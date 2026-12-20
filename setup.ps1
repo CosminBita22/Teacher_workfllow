@@ -31,10 +31,10 @@ if (-not $py) {
 $exe = $py.Exe
 $pyArgs = $py.Args
 
-Write-Host "`n[1/4] Verific Python..."
+Write-Host "`n[1/5] Verific Python..."
 & $exe @pyArgs --version
 
-Write-Host "`n[2/4] Instalez pachetul Markdown..."
+Write-Host "`n[2/5] Instalez pachetul Markdown..."
 & $exe @pyArgs -m pip install --user -r requirements.txt
 if ($LASTEXITCODE -ne 0) {
     Write-Host "Instalarea pachetului Markdown a esuat." -ForegroundColor Red
@@ -42,14 +42,14 @@ if ($LASTEXITCODE -ne 0) {
     exit 1
 }
 
-Write-Host "`n[3/4] Creez structura dosarului Materiale..."
+Write-Host "`n[3/5] Creez structura dosarului Materiale..."
 & $exe @pyArgs scripts/init_structure.py
 if ($LASTEXITCODE -ne 0) {
     Write-Host "Crearea structurii a esuat." -ForegroundColor Red
     exit 1
 }
 
-Write-Host "`n[4/4] Configurare profesor..."
+Write-Host "`n[4/5] Configurare profesor..."
 $configPath = Join-Path $root "config.local.json"
 if (-not (Test-Path $configPath)) {
     $profesor = Read-Host "Numele si prenumele profesorului"
@@ -84,6 +84,9 @@ if ($edge) {
 } else {
     Write-Host "Atentie: Microsoft Edge nu a fost gasit. Generarea PDF va folosi Chrome sau va necesita Edge." -ForegroundColor Yellow
 }
+
+Write-Host "`n[5/5] Verific instalarea..."
+& $exe @pyArgs scripts/doctor.py
 
 Write-Host "`nSetup complet." -ForegroundColor Green
 Write-Host "Deschideti acest dosar in OpenCode Desktop si folositi agentul 'profesor'."

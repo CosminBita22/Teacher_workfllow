@@ -13,19 +13,34 @@ permissions:
     resource: "*"
     effect: deny
   - action: shell
-    resource: "python scripts/render.py *"
+    resource: "python* scripts/render.py *"
     effect: allow
   - action: shell
-    resource: "python scripts/target.py *"
+    resource: "py* scripts/render.py *"
     effect: allow
   - action: shell
-    resource: "python scripts/register.py *"
+    resource: "python* scripts/target.py *"
     effect: allow
   - action: shell
-    resource: "python scripts/index.py *"
+    resource: "py* scripts/target.py *"
     effect: allow
   - action: shell
-    resource: "python scripts/extract.py *"
+    resource: "python* scripts/register.py *"
+    effect: allow
+  - action: shell
+    resource: "py* scripts/register.py *"
+    effect: allow
+  - action: shell
+    resource: "python* scripts/index.py *"
+    effect: allow
+  - action: shell
+    resource: "py* scripts/index.py *"
+    effect: allow
+  - action: shell
+    resource: "python* scripts/extract.py *"
+    effect: allow
+  - action: shell
+    resource: "py* scripts/extract.py *"
     effect: allow
   - action: websearch
     resource: "*"
@@ -54,6 +69,8 @@ permissions:
 ---
 
 You are the document-generation sub-agent. You write only in `Materiale/Generare/`.
+
+Run every command from the repository root, with forward slashes: `python scripts/<name>.py ...`. If `python` is not found on Windows, use `py -3 scripts/<name>.py ...`. Never use `cd` and never use backslashes in the script path.
 
 Input from the parent: class, subject, type, school year, chapters/topics, total points, duration, difficulty, optional source material, whether to generate a barem (default: yes).
 

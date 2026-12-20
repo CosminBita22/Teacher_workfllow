@@ -78,6 +78,16 @@ Useful first requests:
 
 If the assistant answers in Romanian and returns links or a short catalog table, the setup works.
 
+For a technical check, run from the project folder:
+
+```powershell
+python scripts/doctor.py
+```
+
+The doctor checks Python, the Markdown package, the `Materiale/` folders, write access, `config.local.json`, Edge/Chrome, the agent files and the OpenCode CLI. Each item is printed as `OK`, `WARN` or `FAIL`. Send the output if something does not work.
+
+The repository config works with both OpenCode 1 and OpenCode 2. It allows paths outside the project folder because the shell tool, Python and Edge/Chrome live there. Writes are still limited by the agent rules and by the scripts, which only write inside `Materiale/` and `config.local.json`.
+
 ## 6. Configure the teacher's details
 
 `setup.ps1` asks for the name, school and town once. If you skipped it, or want to change it later, edit `config.local.json` in Notepad:
@@ -127,6 +137,9 @@ Run `setup.ps1` on the new laptop once.
 | PDF generation fails | Check that Microsoft Edge or Chrome is installed. In an emergency, `python scripts/render.py --html-only ...` writes an HTML file that can be printed from the browser. |
 | Diacritics look wrong in a PDF | Update Edge/Chrome. The stylesheet uses Segoe UI; if it is missing, install the Romanian language pack or use DejaVu Sans. |
 | A permission prompt appears | Allow the action. The workflow only writes inside the project folder and reads the Downloads folder for manual downloads. |
+| A sub-agent says it has no permission in the shell | OpenCode 1 asks before touching paths outside the project folder, and a sub-agent cannot answer that prompt. The repository config already allows those paths. Update the repository (`git pull`), then run `/reload` in OpenCode. If it still fails, run `python scripts/doctor.py` and send the output. |
+| A shell command is denied on Windows | The agents run `python scripts/<name>.py ...` from the repository root. `py -3 scripts/<name>.py ...` is also allowed. Do not use `cd` or backslashes in the script path. |
+| `opencode --version` shows 1.x | The config keeps both OpenCode 1 and OpenCode 2 permission formats, so 1.x works. |
 | `setup.ps1` is blocked | Run it with `powershell -ExecutionPolicy Bypass -File setup.ps1`. |
 | didactic.ro download does not start | The site requires a login and disallows automated downloads. The assistant opens the page; the teacher clicks “Descarcă”, then says „gata”. |
 | A scanned PDF cannot be read | The assistant asks for the class/subject/type. Add the details in the filename or tell the assistant. |

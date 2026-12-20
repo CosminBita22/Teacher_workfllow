@@ -61,7 +61,7 @@ Materiale/                 # the teacher's library (gitignored)
 Sabloane/                  # document templates (committed)
 Programe/                  # official curriculum references (committed)
 docs/                      # setup, architecture, teacher guide
-scripts/                   # index, render, download, organize, extract
+scripts/                   # index, render, download, organize, extract, doctor
 .opencode/                 # agents and commands
 ```
 
@@ -79,6 +79,8 @@ The full tree and naming rules are in [`docs/structura-foldere.md`](docs/structu
 
 4. Open the folder in OpenCode. The `profesor` agent is selected by default.
 5. Ask, in Romanian: „Caută o planificare la matematică pentru clasa a III-a.”
+
+If something is blocked or missing, run `python scripts/doctor.py` from the project folder. The repository config supports both OpenCode 1 and OpenCode 2.
 
 Detailed steps: [`docs/instalare-windows.md`](docs/instalare-windows.md).
 

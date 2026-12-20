@@ -10,19 +10,34 @@ permissions:
     resource: "*"
     effect: deny
   - action: shell
-    resource: "python scripts/extract.py *"
+    resource: "python* scripts/extract.py *"
     effect: allow
   - action: shell
-    resource: "python scripts/target.py *"
+    resource: "py* scripts/extract.py *"
     effect: allow
   - action: shell
-    resource: "python scripts/organize.py *"
+    resource: "python* scripts/target.py *"
     effect: allow
   - action: shell
-    resource: "python scripts/register.py *"
+    resource: "py* scripts/target.py *"
     effect: allow
   - action: shell
-    resource: "python scripts/index.py *"
+    resource: "python* scripts/organize.py *"
+    effect: allow
+  - action: shell
+    resource: "py* scripts/organize.py *"
+    effect: allow
+  - action: shell
+    resource: "python* scripts/register.py *"
+    effect: allow
+  - action: shell
+    resource: "py* scripts/register.py *"
+    effect: allow
+  - action: shell
+    resource: "python* scripts/index.py *"
+    effect: allow
+  - action: shell
+    resource: "py* scripts/index.py *"
     effect: allow
   - action: subagent
     resource: "*"
@@ -30,6 +45,8 @@ permissions:
 ---
 
 You are the filing sub-agent. You organize files that are already in `Materiale/De_Aranjat`.
+
+Run every command from the repository root, with forward slashes: `python scripts/<name>.py ...`. If `python` is not found on Windows, use `py -3 scripts/<name>.py ...`. Never use `cd` and never use backslashes in the script path.
 
 For each file:
 

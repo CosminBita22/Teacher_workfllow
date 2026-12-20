@@ -15,7 +15,7 @@ import shutil
 from pathlib import Path
 
 import register
-from common import ROOT, repo_relative, resolve_target
+from common import MATERIALE, ROOT, ensure_under, repo_relative, resolve_target
 
 
 def main() -> int:
@@ -43,6 +43,12 @@ def main() -> int:
                 ensure_ascii=False,
             )
         )
+        return 1
+
+    try:
+        ensure_under(source, MATERIALE, "Fișierul sursă")
+    except ValueError as exc:
+        print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False))
         return 1
 
     original_name = args.nume_original.strip() or source.name
